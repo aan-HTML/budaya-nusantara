@@ -1,3 +1,18 @@
+export type TribePillar = {
+  name: string;
+  description: string;
+  image: string; // Wikimedia Commons Special:FilePath URL
+};
+
+export type Tribe = {
+  name: string;
+  overview: string;
+  pakaianAdat: TribePillar;
+  rumahAdat: TribePillar;
+  upacaraAdat: TribePillar;
+  makanan: TribePillar;
+};
+
 export type Region =
   | "Sumatera"
   | "Jawa"
@@ -33,6 +48,8 @@ export type Province = {
   fact: string;
   /** Accent emoji used as visual marker */
   emoji: string;
+  /** Sub-ethnic groups with their own cultural pillars */
+  tribes?: Tribe[];
 };
 
 export const provinces: Province[] = [
@@ -936,6 +953,66 @@ export const provinces: Province[] = [
     },
     fact: "Bali memiliki lebih dari 20.000 pura, dijuluki Pulau Seribu Pura.",
     emoji: "🌺",
+    tribes: [
+      {
+        name: "Bali",
+        overview:
+          "Suku Bali mayoritas memeluk Hindu Dharma yang berpadu erat dengan tradisi lokal. Kehidupan sehari-hari diwarnai upacara adat, seni, dan filosofi Tri Hita Karana — keselarasan manusia dengan Tuhan, sesama, dan alam.",
+        pakaianAdat: {
+          name: "Payas Agung",
+          description:
+            "Busana pengantin Bali paling megah: mahkota emas berukir, kain songket bersulam benang emas, dan selendang sutra. Dipakai dalam upacara mapandes (potong gigi) dan pernikahan adat.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Payas_Agung_Bali.jpg",
+        },
+        rumahAdat: {
+          name: "Gapura Candi Bentar",
+          description:
+            "Gerbang khas arsitektur Bali: dua menara kembar terbelah simetris tanpa penghubung di atas, melambangkan dualitas dunia yang seimbang — positif dan negatif, sekala dan niskala.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Candi_Bentar_Besakih.jpg",
+        },
+        upacaraAdat: {
+          name: "Ngaben",
+          description:
+            "Upacara kremasi Hindu Bali untuk membebaskan jiwa dari raganya menuju moksa. Jasad diarak dalam bade bertingkat, lalu dibakar bersama lembu atau sarkofagus berbentuk hewan suci.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Gede_Putu_Agus_Sunantara_Ngaben_Karangasem,_Bali.jpg",
+        },
+        makanan: {
+          name: "Babi Guling",
+          description:
+            "Babi muda dipanggang utuh diputar di atas bara dengan olesan bumbu base genep — campuran kunyit, jahe, lengkuas, dan puluhan rempah. Kulitnya garing, dagingnya meresap bumbu.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Babi_Guling_with_Sate_Lilit.JPG",
+        },
+      },
+      {
+        name: "Bali Aga",
+        overview:
+          "Bali Aga (Bali Mula) adalah penduduk asli Bali sebelum pengaruh Majapahit masuk. Mereka menjaga tradisi pra-Hindu yang lebih tua, hidup di desa-desa terpencil seperti Tenganan dan Trunyan dengan adat yang sangat ketat.",
+        pakaianAdat: {
+          name: "Kain Gringsing",
+          description:
+            "Kain tenun ganda (double ikat) yang hanya dibuat di Desa Tenganan, Karangasem. Proses pembuatannya bisa memakan waktu bertahun-tahun. Motif geometrisnya diyakini memiliki kekuatan magis pelindung.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Gringsing_textile_Bali.jpg",
+        },
+        rumahAdat: {
+          name: "Desa Adat Tenganan",
+          description:
+            "Desa tertutup Bali Aga di Karangasem dengan tata ruang yang tak berubah selama berabad-abad. Rumah-rumah berjajar simetris menghadap utara-selatan, berpagar batu merah tanpa ornamen berlebihan.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tenganan_village_Bali.jpg",
+        },
+        upacaraAdat: {
+          name: "Mekare-kare (Perang Pandan)",
+          description:
+            "Ritual tahunan pemuda Tenganan berperang menggunakan daun pandan berduri di tubuh lawan. Darah yang mengalir dipersembahkan kepada Dewa Indra. Peserta tidak menunjukkan rasa sakit sebagai bentuk keteguhan.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Perang_pandan_Tenganan.jpg",
+        },
+        makanan: {
+          name: "Ayam Betutu",
+          description:
+            "Ayam utuh diisi bumbu base genep yang telah dihaluskan, dibungkus daun pisang berlapis pelepah pinang, lalu dipanggang dalam sekam padi selama 8–12 jam. Rasanya jauh lebih dalam dari babi guling.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ayam_betutu.jpg",
+        },
+      },
+    ],
   },
   {
     slug: "nusa-tenggara-barat",
@@ -968,6 +1045,95 @@ export const provinces: Province[] = [
     },
     fact: "Suku Sasak Sade masih membersihkan lantai rumah dengan kotoran kerbau hingga kini.",
     emoji: "🌶️",
+    tribes: [
+      {
+        name: "Sasak",
+        overview:
+          "Suku terbesar di Lombok, mayoritas Muslim dengan tradisi Islam yang berpadu kuat dengan adat pra-Islam. Dikenal dengan tenun songket, tari gandrung, dan tradisi unik melarikan calon istri (merarik) sebagai bagian adat pernikahan.",
+        pakaianAdat: {
+          name: "Lambung & Pegon",
+          description:
+            "Perempuan Sasak mengenakan baju Lambung hitam polos berlengan panjang dipadu kain songket warna cerah. Pria memakai baju Pegon (jas hitam) dengan sapuk — ikat kepala khas berbentuk runcing di sisi kiri.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pakaian_adat_Sasak_Lombok.jpg",
+        },
+        rumahAdat: {
+          name: "Bale Tani",
+          description:
+            "Rumah tradisional rakyat Sasak berbentuk persegi dengan dinding anyaman bambu dan atap alang-alang. Lantainya dilapisi tanah liat yang dicampur abu dan kotoran kerbau — terbukti kuat, tahan rayap, dan nyaman.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Traditional_Sasak_Village_Sade_houses.JPG",
+        },
+        upacaraAdat: {
+          name: "Peresean",
+          description:
+            "Seni pertarungan khas Lombok: dua pria bertelanjang dada saling memukul menggunakan rotan (penjalin) sambil menangkis dengan perisai kulit kerbau (ende). Bukan sekadar olahraga — ini ritual memohon hujan di musim kemarau.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/%22Tari_Peresean%22_Sasak_Tribe.jpg",
+        },
+        makanan: {
+          name: "Ayam Taliwang",
+          description:
+            "Ayam kampung muda dibelah kupu-kupu lalu dibakar dengan sambal cabai rawit, bawang merah, terasi, dan kencur. Pedas membakar, gurih, dan wajib disajikan bersama plecing kangkung yang segar.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ayam_bakar_Taliwang.jpg",
+        },
+      },
+      {
+        name: "Samawa",
+        overview:
+          "Suku Sumbawa mendiami sebagian besar Pulau Sumbawa bagian barat. Dikenal sebagai pelaut ulung dan peternak kerbau tangguh. Bahasa Samawa berbeda jauh dari Sasak, mencerminkan asal-usul budaya yang berbeda.",
+        pakaianAdat: {
+          name: "Lamung Pene & Deker",
+          description:
+            "Perempuan Samawa mengenakan baju Lamung Pene berwarna cerah dengan hiasan manik-manik, dipadu sarung tenun bermotif. Pria memakai baju Deker dengan ikat kepala khas dan keris di pinggang.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pakaian_adat_Sumbawa.jpg",
+        },
+        rumahAdat: {
+          name: "Istana Dalam Loka",
+          description:
+            "Istana kayu khas Kesultanan Sumbawa di Sumbawa Besar, dibangun tanpa paku dengan 99 tiang kayu jati sebagai simbol 99 Asmaul Husna. Dibangun sekitar tahun 1885, kini menjadi museum dan warisan budaya nasional.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dalam_Loka_Sumbawa.jpg",
+        },
+        upacaraAdat: {
+          name: "Barapan Kebo",
+          description:
+            "Pacuan kerbau khas Sumbawa: dua kerbau ditunggangi joki cilik berlari kencang di sawah berlumpur mengejar tonggak finish. Bukan sekadar perlombaan — ini syukuran panen dan permohonan berkah untuk musim tanam.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Barapan_kebo_Sumbawa.jpg",
+        },
+        makanan: {
+          name: "Sepat",
+          description:
+            "Sup asam segar khas Sumbawa dari ikan atau daging rebus yang dicampur belimbing wuluh, terong, dan aneka sayuran. Kuahnya bening sedikit asam dan pedas — cocok dimakan saat siang terik.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sepat_Sumbawa.jpg",
+        },
+      },
+      {
+        name: "Mbojo",
+        overview:
+          "Suku Bima (Mbojo) mendiami ujung timur Pulau Sumbawa dan Pulau Sumbawa kecil. Kesultanan Bima pernah menjadi kekuatan besar di kawasan timur Nusantara, meninggalkan tradisi Islam yang kuat dan arsitektur istana yang megah.",
+        pakaianAdat: {
+          name: "Rimpu",
+          description:
+            "Cara berpakaian unik perempuan Bima menggunakan dua lembar sarung: satu dililitkan di tubuh, satu menutupi kepala hingga wajah menyerupai cadar. Rimpu Mpida menutup seluruh wajah kecuali mata, Rimpu Colo membuka wajah.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rimpu_Bima.jpg",
+        },
+        rumahAdat: {
+          name: "Uma Lengge",
+          description:
+            "Rumah tradisional Bima berbentuk kerucut setinggi 5–7 meter dengan atap alang-alang menjuntai hampir ke tanah. Bangunan yang sama berfungsi sebagai lumbung padi di masa lalu — lokasinya di Desa Maria, Wawo.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Uma_Lengge_Bima.jpg",
+        },
+        upacaraAdat: {
+          name: "Hanta U'a Pua",
+          description:
+            "Ritual tahunan Kesultanan Bima memperingati masuknya Islam ke tanah Bima. Arak-arakan besar membawa payung kebesaran Sultan (Uma Lengge) melalui jalanan kota, diiringi musik tradisional dan doa-doa.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hanta_Ua_Pua_Bima.jpg",
+        },
+        makanan: {
+          name: "Palumara",
+          description:
+            "Gulai ikan berkuah kuning kemerahan khas Bima dengan bumbu kunyit, cabai merah, asam jawa, dan serai. Ikannya biasanya ikan kakap atau tongkol segar. Disajikan panas dengan nasi jagung atau nasi putih.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Palumara_Bima.jpg",
+        },
+      },
+    ],
   },
   {
     slug: "nusa-tenggara-timur",
@@ -1000,6 +1166,95 @@ export const provinces: Province[] = [
     },
     fact: "Komodo (Varanus komodoensis) hanya hidup di Pulau Komodo, Rinca, dan beberapa pulau kecil sekitarnya.",
     emoji: "🐉",
+    tribes: [
+      {
+        name: "Manggarai",
+        overview:
+          "Suku Manggarai mendiami wilayah barat Flores — dominan di Manggarai, Manggarai Barat, dan Manggarai Timur. Dikenal dengan sistem pembagian lahan melingkar (lingko) yang adil, kain songke bermotif laba-laba, dan seni bela diri Caci.",
+        pakaianAdat: {
+          name: "Songke",
+          description:
+            "Kain tenun hitam khas Manggarai dengan motif lawi jara (ekor kuda), ranggong (bunga), dan mata manuk (mata ayam) berwarna merah, kuning, dan putih. Setiap motif punya makna: laba-laba melambangkan sistem lingko tanah.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kain_Songke_Manggarai.jpg",
+        },
+        rumahAdat: {
+          name: "Mbaru Niang",
+          description:
+            "Rumah adat Wae Rebo berbentuk kerucut berlapis lima, terbuat dari kayu worok dan ijuk rapat. Tingginya mencapai 15 meter. Diakui UNESCO sebagai warisan arsitektur dunia pada 2012 — desa Wae Rebo tersembunyi di pegunungan Flores.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Waerebo_2000_px.jpg",
+        },
+        upacaraAdat: {
+          name: "Caci",
+          description:
+            "Pertarungan ritual Manggarai: satu pria menyerang dengan cambuk rotan, satu lagi menangkis dengan tameng kulit kerbau dan tongkat. Wajah petarung tidak boleh dilindungi — luka adalah kehormatan, bukan kekalahan.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Manggarai,_Flores_Caci_Dancer1.jpg",
+        },
+        makanan: {
+          name: "Jagung Titi",
+          description:
+            "Jagung tua disangrai lalu dititi (ditumbuk-gepeng) hingga tipis dan renyah, mirip keripik. Camilan tradisional yang sudah ada sebelum penjajahan — kini menjadi oleh-oleh khas NTT yang dijual hingga keluar daerah.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Jagung_titi_NTT.jpg",
+        },
+      },
+      {
+        name: "Sumba",
+        overview:
+          "Suku Sumba di Pulau Sumba masih memegang teguh kepercayaan animisme Marapu — pemujaan leluhur dan roh alam. Ini salah satu suku dengan tradisi megalitik (kubur batu besar) yang masih hidup di dunia modern.",
+        pakaianAdat: {
+          name: "Hinggi & Lau",
+          description:
+            "Hinggi adalah selendang tenun pria Sumba dengan motif kuda, ayam, naga, dan pahlawan — tiap motif menceritakan status dan klan. Perempuan mengenakan Lau, kain sarung dengan pinggiran berwarna tebal. Pewarnanya dari tanaman alami.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tenun_Tradisional_Sumba.jpg",
+        },
+        rumahAdat: {
+          name: "Uma Mbatangu",
+          description:
+            "Rumah adat Sumba dengan menara tinggi menjulang yang disebut 'rumah menara'. Fondasinya dari batu megalit besar, atapnya dari alang-alang berlapis tebal. Di bawah rumah digunakan untuk hewan ternak, di atas untuk keluarga dan leluhur.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rumah_adat_Sumba_(Uma_Bbatangu).jpg",
+        },
+        upacaraAdat: {
+          name: "Pasola",
+          description:
+            "Festival perang kuda ritual Sumba setiap Februari-Maret: ratusan penunggang kuda berpakaian adat saling melempar lembing kayu dari jarak dekat. Darah yang tumpah diyakini menyuburkan tanah untuk musim tanam. Ditentukan oleh munculnya cacing Nyale.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Upacara_adat_Pasola.jpg",
+        },
+        makanan: {
+          name: "Se'i Rusa",
+          description:
+            "Daging rusa diasap perlahan dengan kayu kosambi khas NTT selama beberapa jam hingga semi-kering. Rasa asapnya dalam, dagingnya lembut di dalam tapi sedikit kering di luar. Biasanya dimakan dengan sambal lu'at (cabai + terasi).",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sei_rusa_Sumba.jpg",
+        },
+      },
+      {
+        name: "Timor",
+        overview:
+          "Suku-suku di Pulau Timor bagian barat (Dawan, Tetun, Helong) memiliki tradisi kain tenun ikat yang kaya simbol, arsitektur bulat unik, dan upacara pertanian yang masih dijaga. Budaya Timor sangat dipengaruhi leluhur dan siklus alam.",
+        pakaianAdat: {
+          name: "Tais (Tenun Ikat Timor)",
+          description:
+            "Kain tenun ikat Timor disebut Tais — setiap motif geometris merupakan identitas klan dan wilayah. Warna dominan merah-hitam-putih. Perempuan Dawan mengenakan sarung Tais yang berat dengan pengikat perak di pinggang.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tenun_ikat_Timor_NTT.jpg",
+        },
+        rumahAdat: {
+          name: "Ume Kbubu",
+          description:
+            "Rumah bulat tradisional suku Dawan berbentuk seperti setengah bola dengan rangka kayu dan atap alang-alang tebal menjuntai hingga tanah. Bentuknya melambangkan rahim ibu — tempat yang hangat dan terlindungi.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ume_kbubu_Timor.jpg",
+        },
+        upacaraAdat: {
+          name: "Fulan Fehan",
+          description:
+            "Festival budaya tahunan di Belu yang menampilkan seni bela diri berkuda, tarian tradisional, dan pertunjukan tenun langsung. Menjadi ajang pertemuan seluruh klan Timor dan simbol kebangkitan budaya Timor Barat.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fulan_Fehan_Belu.jpg",
+        },
+        makanan: {
+          name: "Se'i Babi",
+          description:
+            "Versi babi dari Se'i: daging babi diasap dengan kayu kosambi hingga berwarna cokelat kemerahan dan beraroma khas. Ini makanan perayaan dan 'makanan jiwa' bagi masyarakat Timor. Disajikan dengan sambal lu'at dan sayur daun ubi.",
+          image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sei_babi_Kupang.jpg",
+        },
+      },
+    ],
   },
   // ===== MALUKU & PAPUA =====
   {

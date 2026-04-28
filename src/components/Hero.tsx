@@ -1,10 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
-import IndonesiaMap from "./IndonesiaMap";
+
+const IndonesiaMap = dynamic(() => import("./IndonesiaMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-64 items-center justify-center text-muted text-sm animate-pulse">
+      Memuat peta…
+    </div>
+  ),
+});
 
 const STATS = [
   { value: "38", label: "Provinsi" },

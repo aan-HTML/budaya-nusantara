@@ -102,13 +102,10 @@ export default function IndonesiaMap() {
           }}
         />
 
-        <motion.svg
+        <svg
           viewBox="0 0 1000 368"
           xmlns="http://www.w3.org/2000/svg"
           className="relative w-full h-full"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
         >
           {/* soft watermark text */}
           <text
@@ -133,7 +130,7 @@ export default function IndonesiaMap() {
                   : it.region.split(" ")[0] || "Sumatera";
               const isActive = hovered === it.id;
               return (
-                <motion.path
+                <path
                   key={it.id}
                   d={it.d}
                   className={`map-province is-region-${regionKey} ${
@@ -146,9 +143,6 @@ export default function IndonesiaMap() {
                   }}
                   onMouseMove={onMove}
                   onClick={() => handleClick(it.slug)}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: (i % 10) * 0.04 }}
                 />
               );
             })}
@@ -197,7 +191,7 @@ export default function IndonesiaMap() {
               );
             })}
           </g>
-        </motion.svg>
+        </svg>
 
         {/* Tooltip */}
         {hoveredItem && tooltip && (

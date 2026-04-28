@@ -43,8 +43,7 @@ export default function Footer() {
             Tentang Proyek
           </h4>
           <p className="mt-4 text-sm text-bg/70 leading-relaxed">
-            Konten bersifat edukatif dan dapat dikembangkan komunitas. Data peta
-            menggunakan SVG dari Simplemaps (lisensi komersial gratis).
+            Konten bersifat edukatif dan dapat dikembangkan komunitas.
           </p>
           <div className="mt-4 flex items-center gap-3 text-bg/70">
             <MapPin size={16} className="text-gold" />
