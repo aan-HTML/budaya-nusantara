@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, Shirt, HousePlus, Flame, Utensils, Sparkles, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, Shirt, HousePlus, Flame, Utensils, Sparkles, MapPin, Users } from "lucide-react";
 import { provinces, getProvinceBySlug } from "@/data/provinces";
+import TribeTabs from "@/components/TribeTabs";
 
 export function generateStaticParams() {
   return provinces.map((p) => ({ slug: p.slug }));
@@ -115,40 +116,59 @@ export default async function ProvincePage(
         </div>
       </header>
 
-      {/* Pillars */}
+      {/* Pillars / Tribes */}
       <section className="mx-auto max-w-5xl px-5 md:px-8 py-12 md:py-16">
-        <div className="section-divider"><span>Empat Pilar Budaya</span></div>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {cards.map((c) => {
-            const Icon = c.icon;
-            return (
-              <article
-                key={c.title}
-                className={`relative overflow-hidden rounded-3xl border border-line bg-bg p-7`}
-              >
-                <div
-                  className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${c.accent}`}
-                />
-                <div className="relative">
-                  <div
-                    className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${c.iconBg} text-bg shadow-lg`}
+        {p.tribes && p.tribes.length > 0 ? (
+          <>
+            <div className="section-divider">
+              <span className="flex items-center gap-2">
+                <Users size={14} />
+                Suku-Suku di {p.name}
+              </span>
+            </div>
+            <p className="mt-4 text-sm text-muted">
+              {p.tribes.length} suku utama · Pilih suku untuk melihat budayanya
+            </p>
+            <div className="mt-7">
+              <TribeTabs tribes={p.tribes} />
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="section-divider"><span>Empat Pilar Budaya</span></div>
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
+              {cards.map((c) => {
+                const Icon = c.icon;
+                return (
+                  <article
+                    key={c.title}
+                    className={`relative overflow-hidden rounded-3xl border border-line bg-bg p-7`}
                   >
-                    <Icon size={20} />
-                  </div>
-                  <div className="mt-5 text-[11px] tracking-[0.22em] uppercase text-gold-deep">
-                    {c.title}
-                  </div>
-                  <h3 className="font-display mt-1 text-2xl text-ink">
-                    {c.name}
-                  </h3>
-                  <p className="mt-2 text-sm text-ink-soft leading-relaxed">
-                    {c.desc}
-                  </p>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                    <div
+                      className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${c.accent}`}
+                    />
+                    <div className="relative">
+                      <div
+                        className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${c.iconBg} text-bg shadow-lg`}
+                      >
+                        <Icon size={20} />
+                      </div>
+                      <div className="mt-5 text-[11px] tracking-[0.22em] uppercase text-gold-deep">
+                        {c.title}
+                      </div>
+                      <h3 className="font-display mt-1 text-2xl text-ink">
+                        {c.name}
+                      </h3>
+                      <p className="mt-2 text-sm text-ink-soft leading-relaxed">
+                        {c.desc}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </>
+        )}
       </section>
 
       {/* Fun fact ribbon */}
